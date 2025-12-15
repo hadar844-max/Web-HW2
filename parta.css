@@ -1,22 +1,22 @@
 html, body {
     height: 100%;
     margin: 0;
-    padding: 5px; /* רווח קטן חיצוני כדי שהמסגרת לא תידבק לקצה המסך */
+    padding: 5px; 
 }
 
 * {
     box-sizing: border-box;
 }
 
-/* --- מחלקה חדשה למסגרת החיצונית --- */
+
 .main-frame {
-    border: 3px solid red; /* המסגרת החיצונית שביקשת */
+    border: 3px solid red; 
     height: 100%;
-    padding: 5px; /* רווח בין המסגרת החיצונית לקוביות הפנימיות */
+    padding: 5px; 
     width: 100%;
 }
 
-/* הגדרת הגריד */
+
 .col-1 { width: 8.33%; }
 .col-2 { width: 16.66%; }
 .col-3 { width: 25%; }
@@ -41,24 +41,24 @@ html, body {
     width: 100%;
 }
 
-/* גבהים */
+
 .leftside { height: 100%; }
 .rightside { height: 100%; }
 .smallcol { height: 20%; }
 .bigcol { height: 40%; }
 .halfcol { height: 50%; }
 
-/* --- רספונסיביות (Media Query) --- */
+
 @media only screen and (max-width: 750px) {
     
     html, body {
         height: auto;
     }
 
-    /* חשוב: במובייל המסגרת הראשית צריכה לגדול לפי התוכן */
+   
     .main-frame {
         height: auto;
-        overflow: hidden; /* שומר שהמסגרת תעטוף את הכל */
+        overflow: hidden; 
     }
 
     [class*="col-"] {
@@ -75,4 +75,5 @@ html, body {
     .leftside, .rightside, .topside, .smallcol, .bigcol, .halfcol {
         height: auto;
     }
+
 }
