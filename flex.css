@@ -1,0 +1,110 @@
+/* איפוס הגדרות */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* --- מנוע ה-Layout: Flexbox --- */
+
+/* המסגרת הראשית */
+.main-frame {
+    border: 3px solid red;
+    padding: 10px;
+    height: 100vh;
+    display: flex; /* Flexbox במקום Float */
+    width: 100%;
+}
+
+/* שורות */
+.row {
+    display: flex; /* הופך את השורה לגמישה */
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+/* הסרת margin מהשורה האחרונה */
+.row:last-child {
+    margin-bottom: 0;
+}
+
+/* --- מחלקות הגריד (כמו בחלק א' ובחלק ב'-1) --- */
+[class*="col-"] {
+    padding: 5px;
+    /* אין כאן float: left */
+}
+
+.col-1 { width: 8.33%; }
+.col-2 { width: 16.66%; }
+.col-3 { width: 25%; }
+.col-4 { width: 33.33%; }
+.col-5 { width: 41.66%; }
+.col-6 { width: 50%; }
+.col-7 { width: 58.33%; }
+.col-8 { width: 66.66%; }
+.col-9 { width: 75%; }
+.col-10 { width: 83.33%; }
+.col-11 { width: 91.66%; }
+.col-12 { width: 100%; }
+
+/* --- עיצוב הקופסאות הפנימיות --- */
+.inside-box {
+    border: 3px solid red;
+    background: white;
+    width: 100%;
+    height: 100%;
+    min-height: 20vh; /* גובה ברירת מחדל */
+}
+
+/* --- טיפול בגבהים (כדי שיראה כמו בציור) --- */
+
+/* גבהים לשורות */
+.row-top { height: 20%; }
+.row-middle { height: 40%; }
+.row-bottom { height: 40%; }
+
+/* סרגל צד - נמתח לכל הגובה */
+.col-1 {
+    display: flex;
+    flex-direction: column;
+}
+
+/* טיפול בקופסאות המוערמות (Stacked) בשורה האמצעית */
+.half-height {
+    height: calc(50% - 5px); /* חצי גובה פחות רווח */
+    margin-bottom: 10px;
+}
+.half-height:last-child {
+    margin-bottom: 0;
+}
+
+/* --- רספונסיביות (750px) --- */
+@media (max-width: 750px) {
+    
+    /* הופכים את הכיוון לטור */
+    .main-frame {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .row {
+        flex-direction: column;
+        height: auto; /* מבטל את הגובה הקבוע */
+    }
+
+    /* כל העמודות הופכות ל-100% רוחב */
+    [class*="col-"] {
+        width: 100%;
+    }
+
+    /* גובה קבוע במובייל */
+    .inside-box, .half-height {
+        height: 150px;
+        min-height: 150px;
+        margin-bottom: 10px;
+    }
+}

@@ -1,0 +1,73 @@
+/* 1. הגדרת גובה מלא לכל השרשרת עד לתוכן */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* 2. המכל הראשי של בוטסטראפ חייב לקבל גובה מלא */
+.container-fluid {
+    height: 100%;
+    padding: 5px; /* הרווח החיצוני ביותר */
+    box-sizing: border-box;
+}
+
+/* 3. המסגרת האדומה הגדולה שעוטפת את הכל */
+.main-frame {
+    border: 3px solid red;
+    height: 100%;
+    padding: 10px; /* רווח בין המסגרת הגדולה לקוביות הפנימיות */
+    box-sizing: border-box;
+    overflow: hidden; /* מונע גלילה אם יש חריגה קטנה */
+}
+
+/* 4. עיצוב הקוביות הפנימיות */
+.inside-box {
+    border: 3px solid red;
+    background-color: white;
+    width: 100%;
+    height: 100%; /* נמתח לגובה העמודה */
+    min-height: 50px; /* גובה מינימלי בסיסי */
+}
+
+/* --- התאמות למחשב (Desktop) --- */
+@media (min-width: 750px) {
+    /* גובה מלא לשורה הראשית ולעמודות הראשיות */
+    .row-full-height {
+        height: 100%;
+    }
+    
+    /* מבטיח שהעמודות ימתחו את התוכן שלהן */
+    .col-md-1, .col-md-11 {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* תיקון ספציפי: הסרגל הצדדי נמתח לכל הגובה */
+    .col-md-1 .inside-box {
+        height: 100%;
+    }
+    
+    /* חלוקת הגובה בצד ימין:
+       השורה העליונה, האמצעית והתחתונה צריכות להתחלק במרחב.
+       כאן אנחנו נותנים להן גבהים באחוזים כדי למלא את הדף */
+       
+    .h-20 { height: 20%; } /* שורה עליונה */
+    .h-40 { height: 40%; } /* שורה אמצעית ותחתונה */
+}
+
+/* --- התאמות למובייל --- */
+@media (max-width: 767px) {
+    .container-fluid, .main-frame {
+        height: auto; /* במובייל הגובה הוא לפי התוכן */
+        overflow: visible;
+    }
+    
+    .inside-box {
+        height: 150px; /* גובה קבוע לכל קוביה במובייל */
+        margin-bottom: 15px;
+    }
+    
+    /* ביטול הגבהים האחוזים במובייל */
+    .h-20, .h-40 { height: auto; margin-bottom: 15px; }
+}

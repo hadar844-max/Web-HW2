@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part B - Section 1 - Plain CSS (Floats)</title>
+    <link rel="stylesheet" href="plain.css">
+</head>
+<body>
+    <div class="main-frame">
+        <!-- Sidebar -->
+        <div class="col-1">
+            <div class="inside-box sidebar-box"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-11">
+            <!-- Row 1: Four .col-3 divs -->
+            <div class="row">
+                <div class="col-3">
+                    <div class="inside-box"></div>
+                </div>
+                <div class="col-3">
+                    <div class="inside-box"></div>
+                </div>
+                <div class="col-3">
+                    <div class="inside-box"></div>
+                </div>
+                <div class="col-3">
+                    <div class="inside-box"></div>
+                </div>
+            </div>
+
+            <!-- Row 2: A .col-4 (containing two stacked divs) and a .col-8 -->
+            <div class="row">
+                <div class="col-4">
+                    <div class="inside-box"></div>
+                    <div class="inside-box"></div>
+                </div>
+                <div class="col-8">
+                    <div class="inside-box height-full"></div>
+                </div>
+            </div>
+
+            <!-- Row 3: A .col-8 and a .col-4 -->
+            <div class="row">
+                <div class="col-8">
+                    <div class="inside-box"></div>
+                </div>
+                <div class="col-4">
+                    <div class="inside-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

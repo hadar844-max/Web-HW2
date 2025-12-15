@@ -1,0 +1,99 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main frame */
+.main-frame {
+    border: 3px solid red;
+    padding: 10px;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Row clearfix */
+.row {
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.row:last-child {
+    margin-bottom: 0;
+}
+
+/* Grid system using floats */
+.col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+.col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+    float: left;
+    padding: 5px;
+}
+
+.col-1 { width: 8.33%; }
+.col-2 { width: 16.66%; }
+.col-3 { width: 25%; }
+.col-4 { width: 33.33%; }
+.col-5 { width: 41.66%; }
+.col-6 { width: 50%; }
+.col-7 { width: 58.33%; }
+.col-8 { width: 66.66%; }
+.col-9 { width: 75%; }
+.col-10 { width: 83.33%; }
+.col-11 { width: 91.66%; }
+.col-12 { width: 100%; }
+
+/* Inside box styling */
+.inside-box {
+    border: 3px solid red;
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    min-height: 20vh;
+}
+
+.inside-box:last-child {
+    margin-bottom: 0;
+}
+
+/* Sidebar full height */
+.sidebar-box {
+    min-height: calc(100vh - 30px);
+}
+
+/* Row 2 stacked boxes - half height each */
+.row:nth-child(2) .col-4 .inside-box {
+    min-height: calc(20vh - 5px);
+}
+
+/* Height full for row 2 right column - spans both stacked boxes */
+.height-full {
+    min-height: calc(40vh + 10px);
+}
+
+/* Mobile responsive - max-width: 750px */
+@media (max-width: 750px) {
+    .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+    .col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+        width: 100%;
+        float: none;
+    }
+
+    .main-frame {
+        height: auto;
+    }
+
+    .sidebar-box,
+    .height-full,
+    .inside-box,
+    .row:nth-child(2) .col-4 .inside-box {
+        min-height: 150px;
+    }
+}
